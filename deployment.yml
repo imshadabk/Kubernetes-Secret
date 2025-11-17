@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crecita-echo-deploy
+  namespace: crecita-ns
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: crecita-echo
+  template:
+    metadata:
+      labels:
+        app: crecita-echo
+    spec:
+      containers:
+      - name: http-echo
+        image: hashicorp/http-echo:0.2.3
+        args:
+          - "-text=$(WELCOME_MSG)"
+        env:
+        - name: WELCOME_MSG
+          valueFrom:
+            secretKeyRef:
+              name: crecita-secret
+              key: welcome-msg
+
